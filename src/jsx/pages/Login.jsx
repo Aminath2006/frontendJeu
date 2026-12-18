@@ -18,7 +18,7 @@ const Login = () => {
     
     if (success) {
        console.log("Je vais rediriger vers /");
-      navigate("/");
+      navigate("/dashboard");
     }
   };
 

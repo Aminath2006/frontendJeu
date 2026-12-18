@@ -1,0 +1,56 @@
+/* Personnalisations du site Tixia, chargé après template.css */
+
+/* --- Hero : photo de fond + voile léger --- */
+.header-carousel .hero-section.hero-photo {
+  position: relative;
+  background-color: #0a1030;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero-photo .hero-overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 12, 50, 0.72) 0%,
+    rgba(8, 12, 50, 0.4) 45%,
+    rgba(8, 12, 50, 0) 100%
+  );
+}
+
+/* Les formes du template restent au-dessus du voile */
+.hero-photo .hero-shape-1,
+.hero-photo .hero-shape-2 {
+  z-index: 2;
+}
+
+/* Supprime le voile noir intégré au template (rgba(0,0,0,.2)) */
+.header-carousel .header-carousel-item.hero-photo .carousel-caption {
+  background: transparent;
+}
+
+.hero-photo .carousel-caption h1,
+.hero-photo .carousel-caption h4,
+.hero-photo .carousel-caption p {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+/* Tablette et mobile : la photo remplit simplement le bandeau */
+@media (max-width: 991px) {
+  .header-carousel .hero-section.hero-photo {
+    background-size: cover !important;
+  }
+}
+
+/* --- Logo et icônes sur le bandeau sombre : bleu plus lumineux --- */
+.header-top .navbar-brand h1,
+.header-top .navbar-brand-2 h1,
+.header-top .topbar .text-primary {
+  color: #6f7cff !important;
+}

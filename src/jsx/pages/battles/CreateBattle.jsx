@@ -206,7 +206,6 @@ const CreateBattle = () => {
     return (
         <div className="page-content">
             <Container fluid={true}>
-                <BreadCrumb title="Battles" breadcrumbItem="Gestion des battles" />
                 <ToastContainer position="top-right" theme="colored" />
                 <Row>
                     {/* FORMULAIRE */}

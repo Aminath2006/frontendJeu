@@ -16,7 +16,6 @@ const CreateEvenement = () => {
     const [loading, setLoading] = useState(false);
     const [errors, setErrors] = useState({}); // <-- AJOUTÉ pour éviter le crash
     const [formData, setFormData] = useState({
-        structure_id: "",
         titre: "",
         description: "", 
         lieu: "",
@@ -88,10 +87,7 @@ const CreateEvenement = () => {
         setLoading(true);
         setErrors({});
 
-        const dataToSend = {
-            ...formData,
-            structure_id: parseInt(formData.structure_id)
-        };
+        const dataToSend = { ...formData };
         if (!dataToSend.date_fin) delete dataToSend.date_fin;
 
         try {
@@ -99,7 +95,6 @@ const CreateEvenement = () => {
             if (result.success) {
                 toast.success("Événement créé avec succès !");
                 setFormData({ // Reset
-                    structure_id: structures.length === 1 ? structures[0].id : "", 
                     titre: "", description: "", lieu: "",
                     date_debut: "", date_fin: "", statut: "en_attente", active: true
                 });
@@ -128,7 +123,6 @@ const CreateEvenement = () => {
     return (
         <div className="page-content">
             <Container fluid={true}>
-                <BreadCrumb title="Événements" breadcrumbItem="Gestion des événements" />
                 <ToastContainer position="top-right" theme="colored" />
                 <Row>
                     {/* --- FORMULAIRE (GAUCHE) --- */}
@@ -137,14 +131,6 @@ const CreateEvenement = () => {
                             <CardHeader>Ajouter un événement</CardHeader>
                             <CardBody>
                                 <Form onSubmit={soumettreFormulaire}>
-                                    <div className="mt-2">
-                                        <Label className="form-label">Structure *</Label>
-                                        <Input type="select" name="structure_id" value={formData.structure_id} onChange={handleChange}>
-                                            <option value="">Sélectionnez</option>
-                                            {structures.map(s => <option key={s.id} value={s.id}>{s.nom}</option>)}
-                                        </Input>
-                                        {errors.structure_id && <div className="text-danger">{errors.structure_id[0]}</div>}
-                                    </div>
 
                                     <div className="mt-2">
                                         <Label className="form-label">Titre *</Label>

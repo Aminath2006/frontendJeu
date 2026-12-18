@@ -74,7 +74,7 @@ const ChooseSubscription = () => {
         }
         
         setTimeout(() => {
-          navigate("/");
+          navigate("/dashboard");
         }, 2000);
       } else {
         toast.error(response?.message || "Erreur lors de l'activation");
@@ -181,7 +181,7 @@ const ChooseSubscription = () => {
           }
           
           setTimeout(() => {
-            navigate("/");
+            navigate("/dashboard");
           }, 2000);
         } else {
           toast.error("Erreur lors de l'activation de l'abonnement");

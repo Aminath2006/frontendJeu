@@ -1,10 +1,8 @@
 import { Fragment, useState, useContext, useEffect } from "react";
 
 /// React router dom
-import { Routes, Route, Outlet } from "react-router-dom";
-/// Css
-import "./index.css";
-import "./chart.css";
+import { Routes, Route, Outlet, Navigate } from "react-router-dom";
+
 import ProtectedRoute from "./components/ProtectedRoute";
 import { useAuth } from "../context/AuthContext";
 
@@ -190,11 +188,18 @@ import CreateJeu from "./pages/Jeu/CreateJeu";
 import CreateCritere from "./pages/critere/CreateCritere";
 import CreateEquipe from "./pages/equipe/CreateEquipe";
 import CreateGroupe from "./pages/groupe/CreateGroupe";
-import CreateEquipeGroupe from "./pages/equipe/CreateEquipeGroupe"; 
-import CreateEtape from "./pages/etape/CreateEtape"; 
+import CreateEquipeGroupe from "./pages/equipe/CreateEquipeGroupe";
+import CreateEtape from "./pages/etape/CreateEtape";
 import CreateBattle from "./pages/battles/CreateBattle";
 import CreateJoueur from "./pages/joueur/CreateJoueur";
 
+import AdminStyles from "./layouts/AdminStyles";
+import SiteLayout from "./layouts/SiteLayout";
+import SiteHome from "./pages/site/SiteHome";
+import SiteMatchs from "./pages/site/Matchs";
+import SiteEvenements from "./pages/site/Evenements";
+import SiteEquipes from "./pages/site/Equipes";
+import SiteContact from "./pages/site/Contact";
 
 const Markup = () => {
   const { isAuthenticated, loading } = useAuth();
@@ -205,31 +210,30 @@ const Markup = () => {
     //categorie
     { url: "dashbord-page", component: <Dashboard /> },
 
-   // Devis
+    // Devis
     { url: "devise", component: <Devise /> },
     { url: "liste-devis", component: <ListeDevis /> },
     { url: "update-devis/:id", component: <DevisEditManager /> },
 
     //facture
-    { url: "facture", component: <FactureManager/> },
+    { url: "facture", component: <FactureManager /> },
     { url: "apercu-facture/:id", component: <ApercuFacture /> },
     { url: "update-facture/:id", component: <FactureEditManager /> },
-    { url: "liste-facture", component: <ListeFactures/> },
-    
+    { url: "liste-facture", component: <ListeFactures /> },
 
     //users
     { url: "user", component: <User /> },
     { url: "abonnement", component: <Abonnements /> },
     { url: "abonnement-souscription", component: <AbonnementSubscription /> },
     { url: "abonnements", component: <AbonnementTypesManager /> },
-     { url: "user-abonnements", component: <UserSubscriptionsManager /> },
-    
+    { url: "user-abonnements", component: <UserSubscriptionsManager /> },
+
     //Vente
-     { url: "vente", component: <Vente /> },
-     { url: "liste-vente", component: <ListeVente /> },
-     { url: "ventes-journaliere", component: <VentesJournaliere /> },
-     { url:"recu-vente/:id", component:<ApercuRecuVente />},
-     { url:"gestion-paiement", component:<GestionPaiements />},
+    { url: "vente", component: <Vente /> },
+    { url: "liste-vente", component: <ListeVente /> },
+    { url: "ventes-journaliere", component: <VentesJournaliere /> },
+    { url: "recu-vente/:id", component: <ApercuRecuVente /> },
+    { url: "gestion-paiement", component: <GestionPaiements /> },
 
     /// Dashboard
     { url: "analytics", component: <Analytics /> },
@@ -238,23 +242,20 @@ const Markup = () => {
     { url: "customer-list", component: <CustomerList /> },
     { url: "reviews", component: <Reviews /> },
 
+    // EVENEMNTS
+    { url: "evenements/create", component: <CreateEvenement /> },
+    //jeux
+    { url: "jeus/create", component: <CreateJeu /> },
 
-    
-// EVENEMNTS
-{ url: "evenements/create", component: <CreateEvenement /> },
-//jeux
-{ url: "jeus/create", component: <CreateJeu /> },
+    { url: "categories/create", component: <CreateCategorie /> },
+    { url: "criteres/create", component: <CreateCritere /> },
+    { url: "equipes/create", component: <CreateEquipe /> },
+    { url: "groupe/create", component: <CreateGroupe /> },
+    { url: "equipe-groupes/create", component: <CreateEquipeGroupe /> },
+    { url: "etapes/create", component: <CreateEtape /> },
+    { url: "battles/create", component: <CreateBattle /> },
 
-{url: "categories/create", component: <CreateCategorie /> },
-{url: "criteres/create", component: <CreateCritere /> },
-{url: "equipes/create", component: <CreateEquipe /> },
-{url: "groupe/create", component: <CreateGroupe /> },
-{url: "equipe-groupes/create", component: <CreateEquipeGroupe /> },
-{url: "etapes/create", component: <CreateEtape /> },
-{ url: "battles/create", component: <CreateBattle /> },
-
-{ url: "joueurs/create", component: <CreateJoueur /> },
-   
+    { url: "joueurs/create", component: <CreateJoueur /> },
   ];
 
   if (loading) {
@@ -264,45 +265,57 @@ const Markup = () => {
   return (
     <Fragment>
       <Routes>
-        <Route path="page-lock-screen" element={<LockScreen />} />
-        <Route path="page-error-400" element={<Error400 />} />
-        <Route path="page-error-403" element={<Error403 />} />
-        <Route path="page-error-404" element={<Error404 />} />
-        <Route path="page-error-500" element={<Error500 />} />
-        <Route path="page-error-503" element={<Error503 />} />
-        <Route path="page-forgot-password" element={<ForgotPassword />} />
-        <Route path="page-register" element={<Registration />} />
-        <Route path="login" element={<Login />} />
-        <Route path="choose-subscription" element={<ChooseSubscription />} />
-        <Route path="payment-success" element={<PaymentSuccess />} />
-         <Route path="home-page" element={<LandingPage />} />
-
-        <Route
-          element={
-            <ProtectedRoute>
-              <MainLayout2 />
-            </ProtectedRoute>
-          }
-        >
-          <Route path="" element={<Dashboard />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/dashboard-dark" element={<DashboardDark />} />
+        {/* ===== NOUVEAU SITE PUBLIC (template orange) ===== */}
+                <Route element={<SiteLayout />}>
+          <Route path="/" element={<SiteHome />} />
+          <Route path="public-matchs" element={<SiteMatchs />} />
+          <Route path="evenements" element={<SiteEvenements />} />
+          <Route path="equipes" element={<SiteEquipes />} />
+          <Route path="contact" element={<SiteContact />} />
         </Route>
-        <Route
-          element={
-            <ProtectedRoute>
-              <MainLayout />
-            </ProtectedRoute>
-          }
-        >
-          {allroutes.map((data, i) => (
-            <Route
-              key={i}
-              exact
-              path={`${data.url}`}
-              element={data.component}
-            />
-          ))}
+
+        {/* ===== ADMIN + pages qui utilisent encore le style admin ===== */}
+        <Route element={<AdminStyles />}>
+          <Route path="page-lock-screen" element={<LockScreen />} />
+          <Route path="page-error-400" element={<Error400 />} />
+          <Route path="page-error-403" element={<Error403 />} />
+          <Route path="page-error-404" element={<Error404 />} />
+          <Route path="page-error-500" element={<Error500 />} />
+          <Route path="page-error-503" element={<Error503 />} />
+          <Route path="page-forgot-password" element={<ForgotPassword />} />
+          <Route path="page-register" element={<Registration />} />
+          <Route path="login" element={<Login />} />
+          <Route path="choose-subscription" element={<ChooseSubscription />} />
+          <Route path="payment-success" element={<PaymentSuccess />} />
+          <Route path="home-page" element={<Navigate to="/" replace />} />
+          <Route path="site" element={<Navigate to="/" replace />} />
+                   <Route
+            element={
+              <ProtectedRoute>
+                <MainLayout2 />
+              </ProtectedRoute>
+            }
+          >
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/dashboard-dark" element={<DashboardDark />} />
+          </Route>
+
+          <Route
+            element={
+              <ProtectedRoute>
+                <MainLayout />
+              </ProtectedRoute>
+            }
+          >
+            {allroutes.map((data, i) => (
+              <Route
+                key={i}
+                exact
+                path={`${data.url}`}
+                element={data.component}
+              />
+            ))}
+          </Route>
         </Route>
       </Routes>
       <ScrollToTop />

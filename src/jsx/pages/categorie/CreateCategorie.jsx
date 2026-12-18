@@ -147,7 +147,6 @@ const CreateCategorie = () => {
     return (
         <div className="page-content">
             <Container fluid={true}>
-                <BreadCrumb title="Catégories" breadcrumbItem="Gestion des catégories" />
                 <ToastContainer position="top-right" theme="colored" />
                 <Row>
                     {/* --- FORMULAIRE (GAUCHE) --- */}

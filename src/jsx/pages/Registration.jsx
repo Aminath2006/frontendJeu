@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { IMAGES } from "../content/theme";
-import "./register.css";
+
 import authService from "../../services/authService"; 
 import { useAuth } from "../../context/AuthContext";
 
@@ -134,7 +134,7 @@ const Register = () => {
             if (response.success) {
                 toast.success("Compte créé avec succès !");
                 registerSuccess(response.data.user); 
-                navigate("/"); 
+                navigate("/dashboard");
             } else {
                 if (response.errors) {
                     toast.error("Veuillez vérifier vos informations.");

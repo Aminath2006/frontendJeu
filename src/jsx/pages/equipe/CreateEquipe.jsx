@@ -166,7 +166,6 @@ const CreateEquipe = () => {
     return (
         <div className="page-content">
             <Container fluid={true}>
-                <BreadCrumb title="Équipes" breadcrumbItem="Gestion des équipes" />
                 <ToastContainer position="top-right" theme="colored" />
                 <Row>
                     {/* FORMULAIRE */}
